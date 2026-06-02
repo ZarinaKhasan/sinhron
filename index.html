@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Прогрессии: от простого к сложному</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="slide-counter" id="slideCounter">1 / 12</div>
+
+<!-- ====== SLIDE 1: Title ====== -->
+<div class="slide active" id="s0">
+  <h1>Прогрессии<br>от простого к сложному</h1>
+  <p style="font-size:1.2em; color:#7f8c8d;">Арифметическая и геометрическая прогрессии с задачами ОГЭ</p>
+  <div style="margin-top:40px; display:flex; gap:20px; flex-wrap:wrap;">
+    <div class="card card-blue">
+      <h3>План урока:</h3>
+      <ol>
+        <li>Что такое числовая последовательность</li>
+        <li>Арифметическая прогрессия: определение, формулы, сумма</li>
+        <li>Геометрическая прогрессия: определение, формулы, сумма</li>
+        <li>Сравнение прогрессий</li>
+        <li>Практика: от простых задач до ОГЭ</li>
+      </ol>
+    </div>
+    <div class="card card-green">
+      <h3>Управление:</h3>
+      <ul>
+        <li>Кнопки внизу — листать слайды</li>
+        <li>В интерактивных блоках можно вводить свои числа и сразу видеть результат</li>
+        <li>У задач есть кнопка «Показать ответ»</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:40px; color:#95a5a6;">→ Нажмите «Далее» внизу, чтобы начать</p>
+</div>
+
+<!-- ====== SLIDE 2: Sequences ====== -->
+<div class="slide" id="s1">
+  <h1>Числовые последовательности</h1>
+  <p><strong>Последовательность</strong> — это упорядоченный набор чисел, каждое из которых имеет свой номер.</p>
+  <p style="margin-top:10px;">Обозначение: <span class="formula" style="font-size:1.2em;">a₁, a₂, a₃, …, aₙ, …</span></p>
+
+  <div class="flex-wrap" style="margin-top:20px;">
+    <div class="card card-blue">
+      <h3>Способы задания:</h3>
+      <ul>
+        <li><strong>Формулой n-го члена</strong><br>aₙ = 2n + 1 → 3, 5, 7, 9, …</li>
+        <li><strong>Рекуррентно</strong><br>a₁ = 1, aₙ₊₁ = aₙ + 3 → 1, 4, 7, 10, …</li>
+        <li><strong>Описательно</strong><br>натуральные числа, кратные 5: 5, 10, 15, …</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <h3>Попробуйте сами:</h3>
+      <div class="interactive-box" style="box-shadow:none; padding:0; border:none;">
+        <p>Выберите формулу:</p>
+        <select id="seqSelect" style="padding:6px 12px; font-size:1em; border-radius:6px; border:1px solid #bdc3c7;">
+          <option value="1">aₙ = 2n − 1</option>
+          <option value="2">aₙ = n²</option>
+          <option value="3">aₙ = 2ⁿ</option>
+          <option value="4">aₙ = 10 − 3n</option>
+        </select>
+        <button onclick="showSequence()">Показать</button>
+        <div class="seq-display" id="seqDisplay">1, 3, 5, 7, 9, 11, 13, 15, 17, 19</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Важно:</strong> В прогрессиях мы работаем с последовательностями, где каждый следующий член получается из предыдущего по одному и тому же правилу.
+  </div>
+</div>
+
+<!-- ====== SLIDE 3: Arithmetic progression definition ====== -->
+<div class="slide" id="s2">
+  <h1>Арифметическая прогрессия</h1>
+  <div class="card card-blue">
+    <h3>Определение</h3>
+    <p>Арифметическая прогрессия — последовательность, в которой каждый следующий член отличается от предыдущего на <strong>одно и то же число d</strong>.</p>
+    <p style="font-size:1.3em; margin:12px 0;"><strong>aₙ₊₁ = aₙ + d</strong></p>
+    <p>где <strong>d</strong> — <strong>разность</strong> арифметической прогрессии.</p>
+  </div>
+
+  <div class="flex-wrap" style="margin-top:20px;">
+    <div class="card card-green">
+      <h3>Пример 1</h3>
+      <p>2, 5, 8, 11, 14, …</p>
+      <p>a₁ = 2, d = 3</p>
+      <p style="color:#27ae60;">прогрессия возрастает</p>
+    </div>
+    <div class="card card-red">
+      <h3>Пример 2</h3>
+      <p>20, 17, 14, 11, 8, …</p>
+      <p>a₁ = 20, d = −3</p>
+      <p style="color:#e74c3c;">прогрессия убывает</p>
+    </div>
+    <div class="card card-orange">
+      <h3>Пример 3</h3>
+      <p>7, 7, 7, 7, 7, …</p>
+      <p>a₁ = 7, d = 0</p>
+      <p style="color:#7f8c8d;">постоянная прогрессия</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Запомните:</strong> d = aₙ₊₁ − aₙ. Если d &gt; 0 — прогрессия возрастает, d &lt; 0 — убывает, d = 0 — постоянная.
+  </div>
+</div>
+
+<!-- ====== SLIDE 4: Arithmetic formulas ====== -->
+<div class="slide" id="s3">
+  <h1>Формулы арифметической прогрессии</h1>
+
+  <div class="flex-wrap">
+    <div class="card card-blue">
+      <h3>Формула n-го члена</h3>
+      <div class="formula">aₙ = a₁ + d(n − 1)</div>
+      <p style="margin-top:10px;">Зная a₁ и d, можно найти любой член.</p>
+      <p style="margin-top:8px; font-size:1.05em;"><strong>Пример:</strong> a₁ = 5, d = 3, найти a₁₀</p>
+      <p>a₁₀ = 5 + 3·(10 − 1) = 5 + 27 = <strong>32</strong></p>
+    </div>
+    <div class="card card-green">
+      <h3>Сумма n первых членов</h3>
+      <div class="formula">Sₙ = (a₁ + aₙ) · n / 2</div>
+      <p style="margin-top:10px;">Или через a₁ и d:</p>
+      <div class="formula">Sₙ = (2a₁ + d(n − 1)) · n / 2</div>
+      <p style="margin-top:8px; font-size:1.05em;"><strong>Пример:</strong> a₁ = 3, d = 2, найти S₁₀</p>
+      <p>a₁₀ = 3 + 2·9 = 21</p>
+      <p>S₁₀ = (3 + 21)·10 / 2 = <strong>120</strong></p>
+    </div>
+  </div>
+
+  <div class="card card-orange" style="margin-top:20px;">
+    <h3>Характеристическое свойство</h3>
+    <p>Каждый член арифметической прогрессии (кроме первого и последнего) равен <strong>среднему арифметическому</strong> соседних членов:</p>
+    <div class="formula">aₙ = (aₙ₋₁ + aₙ₊₁) / 2</div>
+  </div>
+</div>
+
+<!-- ====== SLIDE 5: Arithmetic interactive ====== -->
+<div class="slide" id="s4">
+  <h1>Калькулятор арифметической прогрессии</h1>
+  <p>Введите a₁, d и n — получите n-й член и сумму первых n членов.</p>
+  <div class="interactive-box">
+    <div class="flex-wrap">
+      <div>
+        <label>a₁ =</label>
+        <input type="number" id="arA1" value="2"><br>
+        <label>d =</label>
+        <input type="number" id="arD" value="3"><br>
+        <label>n =</label>
+        <input type="number" id="arN" value="10" min="1"><br>
+        <button onclick="calcArithmetic()">Вычислить</button>
+      </div>
+      <div style="flex:2; min-width:200px;">
+        <div class="result" id="arResult">
+          <strong>aₙ</strong> = 29 &nbsp;|&nbsp; <strong>Sₙ</strong> = 155<br>
+          <span style="font-size:0.9em; color:#7f8c8d;">Прогрессия: 2, 5, 8, 11, 14, 17, 20, 23, 26, 29</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:30px;">Задачи для разбора</h2>
+  <div class="flex-wrap">
+    <div class="card card-blue">
+      <p><strong>Задача 1.</strong> a₁ = 7, d = 4, найти a₂₀.</p>
+      <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+      <div class="answer">a₂₀ = 7 + 4·19 = <strong>83</strong></div>
+    </div>
+    <div class="card card-green">
+      <p><strong>Задача 2.</strong> a₁ = 10, d = −2, найти S₁₂.</p>
+      <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+      <div class="answer">a₁₂ = 10 − 2·11 = −12<br>S₁₂ = (10 − 12)·12 / 2 = <strong>−12</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== SLIDE 6: Geometric progression definition ====== -->
+<div class="slide" id="s5">
+  <h1>Геометрическая прогрессия</h1>
+  <div class="card card-green">
+    <h3>Определение</h3>
+    <p>Геометрическая прогрессия — последовательность, в которой каждый следующий член равен предыдущему, <strong>умноженному на одно и то же число q</strong>.</p>
+    <p style="font-size:1.3em; margin:12px 0;"><strong>bₙ₊₁ = bₙ · q</strong></p>
+    <p>где <strong>q</strong> — <strong>знаменатель</strong> геометрической прогрессии.</p>
+  </div>
+
+  <div class="flex-wrap" style="margin-top:20px;">
+    <div class="card card-green">
+      <h3>Пример 1</h3>
+      <p>2, 6, 18, 54, 162, …</p>
+      <p>b₁ = 2, q = 3</p>
+      <p style="color:#27ae60;">прогрессия возрастает</p>
+    </div>
+    <div class="card card-red">
+      <h3>Пример 2</h3>
+      <p>81, 27, 9, 3, 1, …</p>
+      <p>b₁ = 81, q = ⅓</p>
+      <p style="color:#e74c3c;">прогрессия убывает</p>
+    </div>
+    <div class="card card-orange">
+      <h3>Пример 3</h3>
+      <p>5, −10, 20, −40, 80, …</p>
+      <p>b₁ = 5, q = −2</p>
+      <p style="color:#8e44ad;">знакочередующаяся</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Важно:</strong> Для геометрической прогрессии q ≠ 0. Если |q| &lt; 1 — прогрессия убывает, |q| &gt; 1 — возрастает, q &lt; 0 — знакочередующаяся.
+  </div>
+</div>
+
+<!-- ====== SLIDE 7: Geometric formulas ====== -->
+<div class="slide" id="s6">
+  <h1>Формулы геометрической прогрессии</h1>
+
+  <div class="flex-wrap">
+    <div class="card card-green">
+      <h3>Формула n-го члена</h3>
+      <div class="formula">bₙ = b₁ · q<sup>n−1</sup></div>
+      <p style="margin-top:10px;"><strong>Пример:</strong> b₁ = 3, q = 2, найти b₇</p>
+      <p>b₇ = 3 · 2⁶ = 3 · 64 = <strong>192</strong></p>
+    </div>
+    <div class="card card-orange">
+      <h3>Сумма n первых членов</h3>
+      <p style="font-size:0.95em;">При q ≠ 1:</p>
+      <div class="formula">Sₙ = b₁ · (q<sup>n</sup> − 1) / (q − 1)</div>
+      <p style="margin-top:8px;"><strong>Пример:</strong> b₁ = 1, q = 3, найти S₅</p>
+      <p>S₅ = 1 · (3⁵ − 1) / (3 − 1) = (243 − 1) / 2 = <strong>121</strong></p>
+    </div>
+  </div>
+
+  <div class="card card-blue" style="margin-top:20px;">
+    <h3>Характеристическое свойство</h3>
+    <p>Квадрат любого члена геометрической прогрессии (кроме первого и последнего) равен <strong>произведению</strong> соседних членов:</p>
+    <div class="formula">bₙ² = bₙ₋₁ · bₙ₊₁</div>
+  </div>
+</div>
+
+<!-- ====== SLIDE 8: Geometric interactive ====== -->
+<div class="slide" id="s7">
+  <h1>Калькулятор геометрической прогрессии</h1>
+  <p>Введите b₁, q и n — получите n-й член и сумму первых n членов.</p>
+  <div class="interactive-box">
+    <div class="flex-wrap">
+      <div>
+        <label>b₁ =</label>
+        <input type="number" id="geomB1" value="1"><br>
+        <label>q =</label>
+        <input type="number" id="geomQ" value="2" step="0.1"><br>
+        <label>n =</label>
+        <input type="number" id="geomN" value="8" min="1"><br>
+        <button onclick="calcGeometric()">Вычислить</button>
+      </div>
+      <div style="flex:2; min-width:200px;">
+        <div class="result" id="geomResult">
+          <strong>bₙ</strong> = 128 &nbsp;|&nbsp; <strong>Sₙ</strong> = 255<br>
+          <span style="font-size:0.9em; color:#7f8c8d;">Прогрессия: 1, 2, 4, 8, 16, 32, 64, 128</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:30px;">Задачи для разбора</h2>
+  <div class="flex-wrap">
+    <div class="card card-green">
+      <p><strong>Задача 1.</strong> b₁ = 4, q = 3, найти b₆.</p>
+      <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+      <div class="answer">b₆ = 4 · 3⁵ = 4 · 243 = <strong>972</strong></div>
+    </div>
+    <div class="card card-orange">
+      <p><strong>Задача 2.</strong> b₁ = 2, q = 5, найти S₄.</p>
+      <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+      <div class="answer">S₄ = 2 · (5⁴ − 1) / (5 − 1) = 2 · (625 − 1) / 4 = 2 · 624 / 4 = <strong>312</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== SLIDE 9: Comparison ====== -->
+<div class="slide" id="s8">
+  <h1>Сравнение прогрессий</h1>
+  <table class="compare-table">
+    <tr><th>Характеристика</th><th>Арифметическая</th><th>Геометрическая</th></tr>
+    <tr><td><strong>Закон изменения</strong></td><td>aₙ₊₁ = aₙ + d</td><td>bₙ₊₁ = bₙ · q</td></tr>
+    <tr><td><strong>n-й член</strong></td><td>aₙ = a₁ + d(n − 1)</td><td>bₙ = b₁ · q<sup>n−1</sup></td></tr>
+    <tr><td><strong>Сумма n членов</strong></td><td>Sₙ = (a₁ + aₙ)·n / 2</td><td>Sₙ = b₁·(qⁿ − 1)/(q − 1)</td></tr>
+    <tr><td><strong>Характеристическое</strong></td><td>aₙ = (aₙ₋₁ + aₙ₊₁)/2</td><td>bₙ² = bₙ₋₁ · bₙ₊₁</td></tr>
+    <tr><td><strong>Рост при d&gt;0 / q&gt;1</strong></td><td>линейный (медленный)</td><td>экспоненциальный (быстрый)</td></tr>
+    <tr><td><strong>Пример</strong></td><td>1, 3, 5, 7, 9, 11, 13, …</td><td>1, 2, 4, 8, 16, 32, 64, …</td></tr>
+  </table>
+
+  <div class="card card-orange" style="margin-top:20px;">
+    <h3>Наглядно: одинаковые a₁ и длина</h3>
+    <p>a₁ = 1, d = 2 &nbsp;→&nbsp; <strong>1, 3, 5, 7, 9, 11</strong> &nbsp;(растёт медленно)</p>
+    <p>b₁ = 1, q = 2 &nbsp;→&nbsp; <strong>1, 2, 4, 8, 16, 32</strong> &nbsp;(растёт быстро)</p>
+    <p style="margin-top:8px; color:#8e44ad;">Геометрическая прогрессия растёт гораздо быстрее арифметической!</p>
+  </div>
+</div>
+
+<!-- ====== SLIDE 10: Practice (simple to medium) ====== -->
+<div class="slide" id="s9">
+  <h1>Практика: от простого к сложному</h1>
+  <p>Решите задачи самостоятельно, затем проверьте ответ.</p>
+
+  <div class="task-card">
+    <div class="task-num">Задача 1</div>
+    <p>Дана арифметическая прогрессия: 4, 7, 10, … Найдите a₁₅.</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">a₁ = 4, d = 3, a₁₅ = 4 + 3·14 = <strong>46</strong></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-num">Задача 2</div>
+    <p>Дана геометрическая прогрессия: 3, 6, 12, … Найдите b₈.</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">b₁ = 3, q = 2, b₈ = 3 · 2⁷ = 3 · 128 = <strong>384</strong></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-num">Задача 3</div>
+    <p>Найдите сумму первых 20 членов арифметической прогрессии: −5, −2, 1, …</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">a₁ = −5, d = 3, a₂₀ = −5 + 3·19 = 52<br>S₂₀ = (−5 + 52)·20 / 2 = <strong>470</strong></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-num">Задача 4</div>
+    <p>Найдите сумму первых 6 членов геометрической прогрессии: 2, 6, 18, …</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">b₁ = 2, q = 3<br>S₆ = 2 · (3⁶ − 1) / (3 − 1) = 2 · (729 − 1) / 2 = <strong>728</strong></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-num">Задача 5</div>
+    <p>Между числами 5 и 29 вставьте четыре числа так, чтобы они вместе образовали арифметическую прогрессию.</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">Всего 6 членов: a₁ = 5, a₆ = 29<br>d = (29 − 5) / 5 = 24/5 = 4.8<br>5; <strong>9.8; 14.6; 19.4; 24.2;</strong> 29</div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-num">Задача 6</div>
+    <p>Найдите первый член геометрической прогрессии, если b₅ = 48, а q = 2.</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">b₅ = b₁ · q⁴ → b₁ = b₅ / q⁴ = 48 / 16 = <strong>3</strong></div>
+  </div>
+</div>
+
+<!-- ====== SLIDE 11: OГЭ tasks ====== -->
+<div class="slide" id="s10">
+  <h1>Задачи из ОГЭ</h1>
+  <p>Реальные задания из ОГЭ по математике на прогрессии.</p>
+
+  <div class="task-card">
+    <div class="task-num">Задача 7 <span class="oge-tag">ОГЭ</span></div>
+    <p>Арифметическая прогрессия задана условием aₙ = 3n − 2. Найдите a₆.</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">a₆ = 3·6 − 2 = 18 − 2 = <strong>16</strong></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-num">Задача 8 <span class="oge-tag">ОГЭ</span></div>
+    <p>Дана арифметическая прогрессия: 12, 9, 6, … Сколько положительных членов в этой прогрессии?</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">a₁ = 12, d = −3<br>aₙ = 12 − 3(n − 1) = 15 − 3n<br>15 − 3n &gt; 0 → n &lt; 5 → n = 1, 2, 3, 4<br>Ответ: <strong>4</strong> положительных члена</div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-num">Задача 9 <span class="oge-tag">ОГЭ</span></div>
+    <p>Геометрическая прогрессия задана условием bₙ = 2 · 3<sup>n−1</sup>. Найдите сумму первых четырёх членов.</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">b₁ = 2, q = 3<br>S₄ = 2 · (3⁴ − 1) / (3 − 1) = 2 · (81 − 1) / 2 = <strong>80</strong></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-num">Задача 10 <span class="oge-tag">ОГЭ</span></div>
+    <p>Выписаны первые несколько членов геометрической прогрессии: 5; −10; 20; … Найдите сумму первых пяти её членов.</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">b₁ = 5, q = −2<br>S₅ = 5 · ((−2)⁵ − 1) / (−2 − 1) = 5 · (−32 − 1) / (−3) = 5 · (−33) / (−3) = 5 · 11 = <strong>55</strong></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-num">Задача 11 <span class="oge-tag">ОГЭ</span></div>
+    <p>В арифметической прогрессии a₇ = 25, a₁₇ = 65. Найдите разность прогрессии d и a₁.</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">a₁₇ − a₇ = 10d → 10d = 65 − 25 = 40 → <strong>d = 4</strong><br>a₇ = a₁ + 6·4 → a₁ = 25 − 24 = <strong>1</strong></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-num">Задача 12 <span class="oge-tag">ОГЭ</span></div>
+    <p>В геометрической прогрессии b₄ = 54, q = 3. Найдите b₁ и сумму первых пяти членов.</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">b₄ = b₁ · q³ → b₁ = 54 / 27 = <strong>2</strong><br>S₅ = 2 · (3⁵ − 1) / (3 − 1) = 2 · (243 − 1) / 2 = <strong>242</strong></div>
+  </div>
+</div>
+
+<!-- ====== SLIDE 12: Higher difficulty ====== -->
+<div class="slide" id="s11">
+  <h1>Повышенная сложность + ОГЭ</h1>
+
+  <div class="task-card">
+    <div class="task-num">Задача 13 <span class="complex-tag">★</span></div>
+    <p>Найдите сумму всех натуральных чисел, кратных 3 и не превосходящих 150.</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">3, 6, 9, …, 147 — арифметическая прогрессия<br>a₁ = 3, d = 3, aₙ = 147 → 3 + 3(n − 1) = 147 → n = 49<br>S₄₉ = (3 + 147)·49 / 2 = 150·49 / 2 = 75·49 = <strong>3675</strong></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-num">Задача 14 <span class="complex-tag">★</span></div>
+    <p>Дана арифметическая прогрессия: a₁ = 10, a₂ = 7. Сколько членов прогрессии нужно взять, чтобы их сумма равнялась −10?</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">d = 7 − 10 = −3<br>Sₙ = (2·10 − 3(n − 1))·n / 2 = (20 − 3n + 3)·n / 2 = (23 − 3n)·n / 2<br>(23 − 3n)·n / 2 = −10 → (23 − 3n)·n = −20 → 23n − 3n² + 20 = 0 → 3n² − 23n − 20 = 0<br>D = 529 + 240 = 769<br>n = (23 ± √769) / 6 → n ≈ 8.45 или n ≈ −0.79<br>Целого n нет → <strong>нет решения</strong></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-num">Задача 15 <span class="oge-tag">ОГЭ</span> <span class="complex-tag">★</span></div>
+    <p>Найдите сумму первых восьми членов геометрической прогрессии: √2, 2, 2√2, …</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">b₁ = √2, q = 2 / √2 = √2<br>S₈ = √2 · ((√2)⁸ − 1) / (√2 − 1)<br>(√2)⁸ = (2²)² = 16<br>S₈ = √2 · (16 − 1) / (√2 − 1) = 15√2 / (√2 − 1)<br>Домножим: = 15√2(√2 + 1) / (2 − 1) = 15(2 + √2) = <strong>30 + 15√2</strong></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-num">Задача 16 <span class="oge-tag">ОГЭ</span> <span class="complex-tag">★</span></div>
+    <p>Камень падает с высоты 80 м. За первую секунду он пролетает 5 м, а за каждую следующую — на 10 м больше, чем за предыдущую. За сколько секунд камень достигнет дна?</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">Пути за секунды: 5, 15, 25, … — арифметическая прогрессия<br>a₁ = 5, d = 10, Sₙ = 80<br>(2·5 + 10(n − 1))·n / 2 = 80 → (10 + 10n − 10)·n = 160<br>10n² = 160 → n² = 16 → n = 4<br>Ответ: <strong>4 секунды</strong></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-num">Задача 17 <span class="complex-tag">★</span></div>
+    <p>Три числа образуют геометрическую прогрессию. Если второе число увеличить на 2, то получится арифметическая прогрессия. Найдите эти числа, если их сумма равна 14.</p>
+    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">Пусть числа: a, aq, aq²<br>Сумма: a + aq + aq² = 14 → a(1 + q + q²) = 14<br>После увеличения второго: a, aq + 2, aq² — арифметическая прогрессия<br>(aq + 2) − a = (aq²) − (aq + 2)<br>aq + 2 − a = aq² − aq − 2<br>2aq − a − aq² + 4 = 0 → a(2q − 1 − q²) + 4 = 0<br>Из первого: a = 14 / (1 + q + q²)<br>Подставляем: 14(2q − 1 − q²)/(1 + q + q²) + 4 = 0<br>14(2q − 1 − q²) + 4(1 + q + q²) = 0<br>−10q² + 32q − 10 = 0 → 5q² − 16q + 5 = 0<br>D = 256 − 100 = 156, √D = 2√39<br>q = (16 ± 2√39) / 10 = (8 ± √39) / 5<br>a = 14 / (1 + q + q²)<br>При q = (8 + √39)/5 ≈ 2.85: числа ≈ <strong>1.28, 3.64, 9.08</strong><br>При q = (8 − √39)/5 ≈ 0.35: числа ≈ <strong>6.72, 2.36, 0.91</strong></div>
+  </div>
+
+  <div class="card card-orange" style="margin-top:20px;">
+    <h3>Шпаргалка для ОГЭ</h3>
+    <div class="formula-box">
+      <p><strong>Арифметическая:</strong></p>
+      <p>aₙ = a₁ + d(n − 1) &nbsp;&nbsp;|&nbsp;&nbsp; Sₙ = (a₁ + aₙ)·n / 2</p>
+      <p style="margin-top:8px;"><strong>Геометрическая:</strong></p>
+      <p>bₙ = b₁ · q<sup>n−1</sup> &nbsp;&nbsp;|&nbsp;&nbsp; Sₙ = b₁ · (qⁿ − 1) / (q − 1)</p>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+  <button onclick="goSlide(-1)">←</button>
+  <button class="active-btn" onclick="goSlide(0)">1</button>
+  <button onclick="goSlide(1)">2</button>
+  <button onclick="goSlide(2)">3</button>
+  <button onclick="goSlide(3)">4</button>
+  <button onclick="goSlide(4)">5</button>
+  <button onclick="goSlide(5)">6</button>
+  <button onclick="goSlide(6)">7</button>
+  <button onclick="goSlide(7)">8</button>
+  <button onclick="goSlide(8)">9</button>
+  <button onclick="goSlide(9)">10</button>
+  <button onclick="goSlide(10)">11</button>
+  <button onclick="goSlide(11)">12</button>
+  <button onclick="goSlide(1)">→</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
